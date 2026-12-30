@@ -168,12 +168,12 @@ CSRF_TRUSTED_ORIGINS = _get_list(
 
 # Secure Session & CSRF Cookies
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_SAMESITE = 'Lax' if DEBUG else 'None'
 SESSION_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # 14 days
 
 CSRF_COOKIE_HTTPONLY = False  # Allows React Axios client to read csrftoken cookie for X-CSRFToken header
-CSRF_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax' if DEBUG else 'None'
 CSRF_COOKIE_SECURE = not DEBUG
 
 # Email Configuration (Console backend for development; SMTP via environment variables)
