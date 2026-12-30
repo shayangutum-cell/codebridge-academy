@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #126BC5;
+  --color-brand-blue-dark: #0E56A3;
+  --color-brand-navy: #082B59;
+  --color-brand-navy-deep: #061F42;
+  --color-brand-yellow: #FFD21F;
+  --color-brand-yellow-hover: #F2C40F;
+  --color-brand-light: #F4F8FF;
+  --color-brand-text: #102A50;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #102A50;
+    background-color: #F4F8FF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Soft subtle background light-blue geometric ambient pattern matching reference */
+.page-ambient-bg {
+  background-color: #F4F8FF;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(18, 107, 197, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 25%, rgba(18, 107, 197, 0.07) 0%, transparent 38%),
+    radial-gradient(circle at 15% 65%, rgba(18, 107, 197, 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 85% 78%, rgba(18, 107, 197, 0.06) 0%, transparent 40%);
+}
+
+/* Seamless left-feathered mask for borderless hero image matching reference */
+.hero-image-blend {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 6%,
+    rgba(0, 0, 0, 0.85) 14%,
+    #000 22%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 6%,
+    rgba(0, 0, 0, 0.85) 14%,
+    #000 22%,
+    #000 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-image-blend {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 8%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 8%,
+      #000 100%
+    );
+  }
+}
+
+/* Engaging, smooth GPU-accelerated background animations behind hero image */
+@keyframes heroRibbonDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0) scale(1.025);
+  }
+  100% {
+    transform: translate3d(8px, 6px, 0) scale(0.99);
+  }
+}
+
+@keyframes heroRibbonDriftReverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, 10px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-8px, -6px, 0) scale(1);
+  }
+}
+
+@keyframes heroGlowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes reactSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.09) rotate(4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orbitPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) scale(1.12);
+    opacity: 0.6;
+  }
+}
+
+.animate-hero-ribbon {
+  animation: heroRibbonDrift 11s ease-in-out infinite alternate;
+}
+
+.animate-hero-ribbon-reverse {
+  animation: heroRibbonDriftReverse 14s ease-in-out infinite alternate;
+}
+
+.animate-hero-glow {
+  animation: heroGlowPulse 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatGentle 5.6s ease-in-out 0.9s infinite;
+}
+
+.animate-float-delayed {
+  animation: floatGentle 6.2s ease-in-out 1.6s infinite;
+}
+
+.animate-react-spin {
+  animation: reactSpinSlow 24s linear infinite;
+}
+
+.animate-spark-pulse {
+  animation: sparkPulse 3.8s ease-in-out infinite;
+}
+
+.animate-orbit-pulse {
+  animation: orbitPulse 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-ribbon,
+  .animate-hero-ribbon-reverse,
+  .animate-hero-glow,
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-delayed,
+  .animate-react-spin,
+  .animate-spark-pulse,
+  .animate-orbit-pulse {
+    animation: none;
+  }
+}

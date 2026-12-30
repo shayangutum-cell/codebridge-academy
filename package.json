@@ -1,0 +1,14 @@
+{
+  "name": "codebridge-academy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CodeBridge Academy — Full-Stack React + Django Academy Management Platform",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "npm --prefix frontend run dev:frontend",
+    "dev:backend": "backend\\venv\\Scripts\\python.exe backend\\manage.py runserver 127.0.0.1:8000",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "test:backend": "backend\\venv\\Scripts\\python.exe backend\\manage.py test"
+  }
+}
